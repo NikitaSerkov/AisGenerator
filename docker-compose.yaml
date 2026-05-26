@@ -3,7 +3,7 @@ version: '3.8'
 services:
   ais-generator:
     build:
-      context: https://github.com/NikitaSerkov/AisGenerator.git
+      context: https://github.com/NikitaSerkov/AisGenerator.git#main
     container_name: ais-generator
     environment:
       - PORT=48333
