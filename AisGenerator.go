@@ -207,7 +207,7 @@ func type21Payload(mmsi uint32, name string) string {
 func main() {
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "12345"
+		port = "48333"
 	}
 	intervalMs, _ := strconv.Atoi(os.Getenv("INTERVAL_MS"))
 	if intervalMs <= 0 {
