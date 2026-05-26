@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  ais-generator:
+    build:
+      context: https://github.com/NikitaSerkov/AisGenerator.git
+    container_name: ais-generator
+    environment:
+      - PORT=48333
+      - INTERVAL_MS=3000
+    ports:
+      - "48333:48333"
+    restart: unless-stopped
