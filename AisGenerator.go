@@ -74,21 +74,19 @@ func binaryToASCII(bin string) (string, int) {
 
 // вычисление контрольной суммы XOR строки (между '!' и '*')
 func nmeaChecksum(sentence string) string {
-	var checksum byte
-	for i := 1; i < len(sentence); i++ {
-		checksum ^= sentence[i]
-	}
-	return fmt.Sprintf("%02X", checksum)
+    var checksum byte
+    for i := 0; i < len(sentence); i++ {  // начинаем с 0, а не с 1
+        checksum ^= sentence[i]
+    }
+    return fmt.Sprintf("%02X", checksum)
 }
 
 // построение NMEA-предложения AIS
 func buildAISMessage(payloadBits string) string {
-	encodedPayload, fillBits := binaryToASCII(payloadBits)
-
-	// поля: !AIVDM,1,1,,A,<payload>,<fillbits>*<checksum>
-	sentence := fmt.Sprintf("AIVDM,1,1,,A,%s,%d", encodedPayload, fillBits)
-	checksum := nmeaChecksum(sentence)
-	return fmt.Sprintf("!%s*%s\r\n", sentence, checksum)
+    encodedPayload, fillBits := binaryToASCII(payloadBits)
+    sentence := fmt.Sprintf("AIVDM,1,1,,A,%s,%d", encodedPayload, fillBits)
+    checksum := nmeaChecksum(sentence)
+    return fmt.Sprintf("!%s*%s\r\n", sentence, checksum)
 }
 
 // тип 1 (Position Report)
